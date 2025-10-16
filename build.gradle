@@ -1,5 +1,9 @@
 plugins {
+    id 'application'
     id 'java'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.0'
+    id 'io.freefair.lombok' version '8.6'
 }
 
 group = 'com.blogging-platform'
@@ -7,13 +11,34 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.mysql:mysql-connector-j:9.3.0'
+
     implementation 'com.formdev:flatlaf:3.2'
-    
+//    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    implementation 'de.mkammerer:argon2-jvm:2.11'
+
+    implementation 'com.github.javakeyring:java-keyring:1.0.4'
+
+    implementation 'org.knowm.xchart:xchart:3.8.5'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+    mainClass = 'com.pbo.tugasbesar.Main'
 }
 
 test {
